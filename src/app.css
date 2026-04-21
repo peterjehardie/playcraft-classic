@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------------------
+   Grimoire base — parchment texture, ink defaults, drop caps.
+   -------------------------------------------------------------- */
+
+@layer base {
+  body {
+    background:
+      radial-gradient(ellipse at 20% 10%, rgba(176, 136, 58, 0.08) 0%, transparent 55%),
+      radial-gradient(ellipse at 80% 85%, rgba(163, 58, 29, 0.07) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, rgba(42,26,12,0.02) 0px, rgba(42,26,12,0.02) 1px, transparent 1px, transparent 4px),
+      linear-gradient(180deg, #f1e3c4 0%, #e6d3a8 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(circle at 15% 22%, rgba(74, 52, 32, 0.10) 0px, transparent 3px),
+      radial-gradient(circle at 78% 44%, rgba(74, 52, 32, 0.08) 0px, transparent 2px),
+      radial-gradient(circle at 42% 78%, rgba(74, 52, 32, 0.09) 0px, transparent 3px),
+      radial-gradient(circle at 88% 12%, rgba(74, 52, 32, 0.07) 0px, transparent 2px);
+    opacity: 0.55;
+    z-index: 0;
+    mix-blend-mode: multiply;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Cinzel', 'Trajan Pro', serif;
+    letter-spacing: 0.04em;
+    color: #2a1a0c;
+    line-height: 1.2;
+  }
+
+  p { line-height: 1.7; }
+  strong { color: #2a1a0c; font-weight: 700; }
+  em { color: #4a3420; }
+
+  a { color: #a33a1d; border-bottom: 1px dotted #a33a1d; transition: color .2s, border-color .2s; }
+  a:hover { color: #c95a30; border-color: #c95a30; }
+
+  blockquote {
+    border-left: 3px solid #b0883a;
+    padding: 0.3rem 1.2rem;
+    margin: 1.2rem 0;
+    font-style: italic;
+    color: #4a3420;
+    background: rgba(176, 136, 58, 0.06);
+  }
+
+  ul, ol { padding-left: 1.4rem; }
+  li { margin-bottom: 0.3rem; }
+  li::marker { color: #b0883a; }
+}
+
+@layer components {
+  .ornament {
+    height: 40px;
+    margin: 2.5rem auto;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 40'><line x1='0' y1='20' x2='150' y2='20' stroke='%23b0883a' stroke-width='1'/><line x1='250' y1='20' x2='400' y2='20' stroke='%23b0883a' stroke-width='1'/><path d='M200 8 l-8 12 l8 12 l8 -12 z' fill='none' stroke='%23b0883a' stroke-width='1.2'/><circle cx='200' cy='20' r='2.5' fill='%23b0883a'/><circle cx='170' cy='20' r='1.5' fill='%23b0883a'/><circle cx='230' cy='20' r='1.5' fill='%23b0883a'/></svg>");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+  }
+
+  .kicker {
+    @apply font-display uppercase text-xs tracking-[0.3em] text-gold-dim;
+  }
+
+  /* Drop cap on first paragraph */
+  .dropcap p:first-of-type::first-letter {
+    font-family: 'UnifrakturMaguntia', 'Cinzel', serif;
+    font-size: 3.6rem;
+    float: left;
+    line-height: 0.85;
+    padding: 0.2rem 0.5rem 0 0;
+    color: #a33a1d;
+  }
+
+  /* Chapter sealed state */
+  .chapter-sealed {
+    opacity: 0.22;
+    filter: blur(1.6px) sepia(0.3);
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .seal-stamp {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.3em;
+    color: #5a1a1a;
+    background: #f1e3c4;
+    border: 2px solid #5a1a1a;
+    padding: 0.6rem 1.6rem;
+  }
+}
