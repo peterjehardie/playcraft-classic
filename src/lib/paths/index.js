@@ -9,6 +9,13 @@ import lightforged          from './lightforged.js';
 import tricksterOfOrgrimmar from './trickster-of-orgrimmar.js';
 import gnomishArchivist     from './gnomish-archivist.js';
 import groveWalker          from './grove-walker.js';
+import groveBrother         from './grove-brother.js';
+import longVigil            from './long-vigil.js';
+import moonMarked           from './moon-marked.js';
+import candleOfTheCathedral from './candle-of-the-cathedral.js';
+import lionOfStormwind      from './lion-of-stormwind.js';
+import khazRifleman         from './khaz-rifleman.js';
+import hammerThane          from './hammer-thane.js';
 
 export const paths = [
   stalwartFootman,
@@ -18,7 +25,14 @@ export const paths = [
   lightforged,
   tricksterOfOrgrimmar,
   gnomishArchivist,
-  groveWalker
+  groveWalker,
+  groveBrother,
+  longVigil,
+  moonMarked,
+  candleOfTheCathedral,
+  lionOfStormwind,
+  khazRifleman,
+  hammerThane
 ];
 
 export const pathsBySlug = Object.fromEntries(paths.map((p) => [p.slug, p]));
