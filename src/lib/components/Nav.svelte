@@ -1,14 +1,16 @@
 <script>
   import { page } from '$app/stores';
+  import { base } from '$app/paths';
   const links = [
-    { href: '/',        label: 'Foreword' },
-    { href: '/solo/',   label: 'Solo Paths' },
-    { href: '/dyads/',  label: 'Dyads' },
-    { href: '/guide/',  label: 'Art of Play' },
-    { href: '/prompts/',label: 'Portrait Sigils' }
+    { href: base + '/',        label: 'Foreword' },
+    { href: base + '/solo/',   label: 'Solo Paths' },
+    { href: base + '/dyads/',  label: 'Dyads' },
+    { href: base + '/guide/',  label: 'Art of Play' },
+    { href: base + '/prompts/',label: 'Portrait Sigils' }
   ];
   function isActive(href, path) {
-    if (href === '/') return path === '/';
+    const home = base + '/';
+    if (href === home) return path === home || path === base;
     return path.startsWith(href);
   }
 </script>
@@ -16,7 +18,7 @@
 <header class="text-center pt-6 md:pt-10 pb-6 border-b border-double border-gold-dim/70 mb-10">
   <div class="font-gothic text-gold-dim text-sm tracking-[0.45em] uppercase mb-2">✦ &nbsp; ✦ &nbsp; ✦</div>
   <h1 class="font-display text-4xl md:text-6xl tracking-wider text-ink">
-    <a href="/" class="no-underline !border-none text-ink hover:text-ember transition-colors">Playcraft Classic</a>
+    <a href={base + '/'} class="no-underline !border-none text-ink hover:text-ember transition-colors">Playcraft Classic</a>
   </h1>
   <div class="font-fell italic text-ink-muted mt-2 text-base md:text-lg">
     A Roleplayer's Grimoire for Vanilla Azeroth

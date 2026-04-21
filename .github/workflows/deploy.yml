@@ -1,0 +1,67 @@
+name: Deploy Playcraft Classic to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - claude/wow-roleplay-guide-site-N1E10
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Allow one deploy at a time; don't cancel in-progress so the last push wins.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build (with Pages base path)
+        env:
+          BASE_PATH: /playcraft-classic
+        run: npm run build
+
+      - name: Jekyll-off + SPA 404 fallback
+        run: |
+          touch build/.nojekyll
+          # If 404.html wasn't produced, synthesise one from index.html so
+          # deep-links resolve on GitHub Pages.
+          if [ ! -f build/404.html ] && [ -f build/index.html ]; then
+            cp build/index.html build/404.html
+          fi
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: build/
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

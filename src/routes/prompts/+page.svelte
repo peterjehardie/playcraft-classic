@@ -2,6 +2,7 @@
   import Callout from '$lib/components/Callout.svelte';
   import { paths } from '$lib/paths/index.js';
   import { dyads } from '$lib/dyads/index.js';
+  import { base } from '$app/paths';
 </script>
 
 <svelte:head><title>Portrait Sigils — Playcraft Classic</title></svelte:head>
@@ -28,7 +29,7 @@
 <ul class="mb-8">
   {#each paths as p}
     <li>
-      <a href={`/prompts/solo/${p.slug}.txt`}>{p.name}</a>
+      <a href={`${base}/prompts/solo/${p.slug}.txt`}>{p.name}</a>
       &nbsp;<span class="text-ink-muted text-sm italic">— {p.dossier.race} {p.dossier.gender} {p.dossier.class}</span>
     </li>
   {/each}
@@ -38,7 +39,7 @@
 <ul class="mb-8">
   {#each dyads as d}
     <li>
-      <a href={`/prompts/dyads/${d.slug}.txt`}>{d.name}</a>
+      <a href={`${base}/prompts/dyads/${d.slug}.txt`}>{d.name}</a>
       &nbsp;<span class="text-ink-muted text-sm italic">— {d.characters[0].class} &amp; {d.characters[1].class}</span>
     </li>
   {/each}
