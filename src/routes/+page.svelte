@@ -1,5 +1,6 @@
 <script>
   import PathCard from '$lib/components/PathCard.svelte';
+  import { base } from '$app/paths';
 </script>
 
 <svelte:head>
@@ -70,19 +71,19 @@
 
 <div class="grid md:grid-cols-3 gap-6 mb-8">
   <PathCard
-    href="/solo/"
+    href={base + '/solo/'}
     name="Eight Solo Lives"
     epithet="For the lone wanderer"
     summary="From the Stalwart Footman of Elwynn to the Forsaken Apothecary of the Undercity — eight fully-mapped lives from first sword to sixtieth breath."
   />
   <PathCard
-    href="/dyads/"
+    href={base + '/dyads/'}
     name="Five Bonded Dyads"
     epithet="For the pair at the hearth"
     summary="The Knight and the Chaplain. The Kal'dorei Circle. The Forsaken Cabal. The Warsong Brothers. The Earthmother's Children."
   />
   <PathCard
-    href="/guide/"
+    href={base + '/guide/'}
     name="The Art of Play"
     epithet="Technique, tone &amp; temperance"
     summary="Walking speed. First-person inner monologue. The rule of the rested inn. How to know when a character's story has truly ended."

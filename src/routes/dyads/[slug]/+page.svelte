@@ -4,6 +4,7 @@
   import Chapters from '$lib/components/Chapters.svelte';
   import Callout from '$lib/components/Callout.svelte';
   import Difficulty from '$lib/components/Difficulty.svelte';
+  import { base } from '$app/paths';
 
   let { data } = $props();
   const d = data.dyad;
@@ -11,7 +12,7 @@
 
 <svelte:head><title>{d.name} — Playcraft Classic</title></svelte:head>
 
-<a href="/dyads/" class="inline-block font-display text-xs uppercase tracking-[0.2em] mb-3 !border-none">
+<a href={base + '/dyads/'} class="inline-block font-display text-xs uppercase tracking-[0.2em] mb-3 !border-none">
   ← Back to the Ledger
 </a>
 

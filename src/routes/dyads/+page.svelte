@@ -1,6 +1,7 @@
 <script>
   import PathCard from '$lib/components/PathCard.svelte';
   import { dyads } from '$lib/dyads/index.js';
+  import { base } from '$app/paths';
 </script>
 
 <svelte:head><title>Dyads — Playcraft Classic</title></svelte:head>
@@ -20,7 +21,7 @@
 <div class="grid md:grid-cols-2 gap-6">
   {#each dyads as d}
     <PathCard
-      href={'/dyads/' + d.slug + '/'}
+      href={base + '/dyads/' + d.slug + '/'}
       name={d.name}
       epithet={d.epithet}
       faction={d.faction}

@@ -1,6 +1,7 @@
 <script>
   import PathCard from '$lib/components/PathCard.svelte';
   import { paths } from '$lib/paths/index.js';
+  import { base } from '$app/paths';
 </script>
 
 <svelte:head><title>Solo Paths — Playcraft Classic</title></svelte:head>
@@ -20,7 +21,7 @@
 <div class="grid md:grid-cols-2 gap-6">
   {#each paths as p}
     <PathCard
-      href={'/solo/' + p.slug + '/'}
+      href={base + '/solo/' + p.slug + '/'}
       name={p.name}
       epithet={p.epithet}
       faction={p.dossier?.faction ?? p.faction}

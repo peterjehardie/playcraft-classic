@@ -3,6 +3,7 @@
   import Dossier from '$lib/components/Dossier.svelte';
   import Chapters from '$lib/components/Chapters.svelte';
   import Callout from '$lib/components/Callout.svelte';
+  import { base } from '$app/paths';
 
   let { data } = $props();
   const p = data.path;
@@ -19,7 +20,7 @@
 
 <svelte:head><title>{p.name} — Playcraft Classic</title></svelte:head>
 
-<a href="/solo/" class="inline-block font-display text-xs uppercase tracking-[0.2em] mb-3 !border-none">
+<a href={base + '/solo/'} class="inline-block font-display text-xs uppercase tracking-[0.2em] mb-3 !border-none">
   ← Back to the Register
 </a>
 
